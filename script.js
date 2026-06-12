@@ -57,21 +57,19 @@ document.getElementById('registroForm').addEventListener('submit', function(e) {
         dominio
     };
 
-// ====================================================================
+    // ====================================================================
     // 🌐 CONEXIÓN A GOOGLE APPS SCRIPT
     // ====================================================================
     const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbw_5Y119mEuv-amBvEZ7NJaOr95suRpeicSgZwF0UqCQ0HSzMbhJ4ky-zmEtqwFyCII/exec";
     
-    // Cambiamos el estado del botón para que el operador no dé doble clic
     const botonSubmit = document.querySelector('button[type="submit"]');
     const textoOriginalBoton = botonSubmit.textContent;
     botonSubmit.disabled = true;
     botonSubmit.textContent = "Procesando envío de correo...";
 
-    // Petición al servidor (Backend)
     fetch(URL_APPS_SCRIPT, {
         method: 'POST',
-        // Usamos text/plain para evitar bloqueos de seguridad (CORS preflight) en Google Drive
+        mode: 'cors', // En GitHub Pages esto ya funciona sin bloquearse
         headers: {
             "Content-Type": "text/plain;charset=utf-8"
         },
@@ -80,42 +78,43 @@ document.getElementById('registroForm').addEventListener('submit', function(e) {
     .then(response => response.json())
     .then(resultado => {
         if (resultado.estatus === "OK") {
-            // Si todo salió bien, actualizamos la tabla en pantalla
             const registroTabla = { ...nuevoRegistro, fecha: new Date().toLocaleString() };
             registrosLocales.unshift(registroTabla);
             
-            // LIMPIEZA MANUAL DEL FORMULARIO (Se borra todo EXCEPTO el Agente)
+            // LIMPIEZA MANUAL
             document.getElementById('folio').value = '';
             document.getElementById('curp').value = '';
             document.getElementById('nombre').value = '';
             document.getElementById('correo').value = '';
             document.getElementById('respuesta').value = '';
             
-            // Reiniciar el botón toggle de Otro Dominio a falso
             const toggleDominio = document.getElementById('dominio');
             toggleDominio.checked = false;
             toggleDominio.dispatchEvent(new Event('change')); 
 
-            // Reiniciar el origen a 'CHAT' por defecto
             document.querySelector('input[name="origen"][value="CHAT"]').checked = true;
             
             actualizarTablaRecientes();
             
-            alert(`✅ ¡Éxito! Correo enviado y registrado en la pestaña ${origen}.\nFolio generado: ${folioFinal}`);
+            // Evaluamos qué mensaje mostrar dependiendo del estatus del correo
+            if(resultado.detalleCorreo === "ENVIADO") {
+                alert(`✅ ¡Éxito! Correo enviado y registrado en la pestaña ${origen}.\nFolio generado: ${folioFinal}`);
+            } else {
+                alert(`⚠️ Registro guardado en Excel, pero hubo un problema al enviar el correo al ciudadano.\nEstatus en Excel: (Error de envio de correo)`);
+            }
         } else {
             alert(`❌ Error en el servidor al intentar guardar: ${resultado.mensaje}`);
         }
     })
     .catch(error => {
         console.error("Error en la petición fetch:", error);
-        alert("❌ Error de red: No se pudo conectar con el servidor de correos. Verifica tu conexión a internet o la URL del script.");
+        alert("❌ Error de red o CORS bloqueado. Asegúrate de haber actualizado la implementación a 'Cualquier persona'.");
     })
     .finally(() => {
-        // Al terminar (sea éxito o error), restauramos el botón a la normalidad
         botonSubmit.disabled = false;
         botonSubmit.textContent = textoOriginalBoton;
     });
-});
+}); // <--- Esta es la llave de cierre que faltaba en tu código
 
 // Función para mostrar solo los últimos 10 registros
 function actualizarTablaRecientes() {
