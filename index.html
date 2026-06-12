@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Respuestas - LLAVE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="panel">
+        <h2>Registro y Envío de Correo</h2>
+        <form id="registroForm">
+            <div class="form-group">
+                <label for="agente">Agente Responsable *</label>
+                <input type="text" id="agente" placeholder="Nombre del operador">
+            </div>
+            <div class="form-group">
+                <label>Origen de la Solicitud *</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="origen" value="CHAT" checked> Chat</label>
+                    <label><input type="radio" name="origen" value="REDES"> Redes Sociales</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="folio">Folio (Solo fecha con la hora) *</label>
+                <input type="text" id="folio" placeholder="Ej. 10/06/2026 21:42:15 o 260611-1231443">
+            </div>
+            <div class="form-group">
+                <label for="curp">CURP *</label>
+                <input type="text" id="curp" maxlength="18" placeholder="18 caracteres">
+            </div>
+            <div class="form-group">
+                <label for="nombre">Nombre Completo*</label>
+                <input type="text" id="nombre" placeholder="Nombre completo del ciudadano">
+            </div>
+            <div class="form-group">
+                <label for="correo">Correo Electrónico *</label>
+                <input type="email" id="correo" placeholder="usuario@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label for="respuesta">Selección de Respuesta *</label>
+                <select id="respuesta">
+                    <option value="">Selecciona una opción...</option>
+                    
+                    <option value="Concluir solicitud(ambos).">Concluir solicitud (ambos)</option>
+                    <option value="Concluir solicitud(N° telefónico).">Concluir solicitud (N° telefónico)</option>
+                    <option value="Concluir solicitud(correo).">Concluir solicitud (correo)</option>
+                    
+                    <option value="No se encontró una cuenta Llave CDMX Activa">No se encontró una cuenta Llave CDMX Activa</option>
+                    <option value="Error con el correo electrónico proporcionado.">Error con el correo electrónico proporcionado</option>
+                    <option value="Error con el teléfono proporcionado.">Error con el teléfono proporcionado</option>
+                    <option value="Medios de contacto en cuenta de un tercero.">Medios de contacto en cuenta de un tercero</option>
+                    
+                    <option value="Error con la identificación oficial.">Error con la identificación oficial</option>
+                    <option value="Error con el Autorretrato.">Error con el Autorretrato</option>
+                    <option value="Copia identificación">Copia identificación</option>
+                    <option value="Error de Autorretrato e identificación.">Error de Autorretrato e identificación</option>
+                    
+                    <option value="No hay correcciones.">No hay correcciones</option>
+                    <option value="Solo cambio de número telefónico">Solo cambio de número telefónico</option>
+                    <option value="Solo cambio de correo.">Solo cambio de correo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>¿Otro Dominio?</label>
+                <label class="switch">
+                    <input type="checkbox" id="dominio">
+                    <span class="slider round"></span>
+                </label>
+                <span id="dominioTexto" style="margin-left: 10px; font-size: 14px; color: #666;">No (Falso)</span>
+            </div>
+            <button type="submit">Enviar Correo y Registrar</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Últimos 10 Registros</h2>
+        <table id="tablaRecientes">
+            <thead>
+                <tr>
+                    <th>Folio</th>
+                    <th>CURP</th>
+                    <th>Correo</th>
+                    <th>Agente</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <div class="panel full-width">
+        <h2>Consultar Registros</h2>
+        <div class="search-bar">
+            <input type="text" id="inputBusqueda" placeholder="Buscar por Folio, CURP, Nombre o Correo...">
+            <button type="button" onclick="buscarRegistros()">Buscar</button>
+        </div>
+        <table id="tablaConsulta">
+            <thead>
+                <tr>
+                    <th>Folio</th>
+                    <th>CURP</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Respuesta</th>
+                    <th>Agente</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
